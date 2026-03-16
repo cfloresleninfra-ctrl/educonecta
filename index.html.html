@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduConecta | Plataforma Educativa</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{background:#f4f7fb;color:#333;}
+
+header{
+background:#2E86DE;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo-area{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-area img{height:50px;}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:70px 20px;
+background:white;
+}
+
+.hero img{height:90px;margin-bottom:20px;}
+.hero h2{font-size:36px;color:#1B4F72;margin-bottom:15px;}
+.hero p{max-width:700px;margin-bottom:25px;line-height:1.6;}
+
+.btn{
+background:#2E86DE;
+color:white;
+padding:12px 22px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.section{padding:60px 40px;text-align:center;}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3{color:#2E86DE;margin-bottom:10px;}
+
+.form-section{
+background:white;
+max-width:420px;
+margin:40px auto;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.dashboard{display:none;max-width:800px;margin:40px auto;}
+.panel{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+text-align:left;
+}
+
+.progress-bar{
+height:12px;
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress{
+height:100%;
+width:70%;
+background:#2E86DE;
+}
+
+footer{
+background:#1B4F72;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo-area">
+<img src="logo.png" alt="EduConecta Logo">
+<h1>EduConecta</h1>
+</div>
+<nav>
+<a href="#">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#registro">Registro</a>
+</nav>
+</header>
+
+<section class="hero">
+<img src="logo.png" alt="Logo EduConecta">
+<h2>Educación, acompañamiento y bienestar en un solo lugar</h2>
+<p>EduConecta acompaña a estudiantes cuyos padres trabajan tiempo completo mediante tutorías virtuales, planificación del estudio y apoyo socioemocional continuo.</p>
+<button class="btn" onclick="document.getElementById('registro').scrollIntoView({behavior:'smooth'})">Comenzar ahora</button>
+</section>
+
+<section id="servicios" class="section">
+<h2>Servicios Principales</h2>
+<div class="cards">
+<div class="card">
+<h3>📚 Tutorías Virtuales</h3>
+<p>Apoyo académico personalizado mediante chat y videollamada.</p>
+</div>
+<div class="card">
+<h3>🗓 Planificación Inteligente</h3>
+<p>Organización diaria de tareas y tiempos de estudio.</p>
+</div>
+<div class="card">
+<h3>🧘 Bienestar Emocional</h3>
+<p>Micro sesiones para reducir estrés y mejorar concentración.</p>
+</div>
+<div class="card">
+<h3>📊 Reportes para Padres</h3>
+<p>Seguimiento semanal del progreso académico y emocional.</p>
+</div>
+</div>
+</section>
+
+<section id="registro" class="form-section">
+<h2>Registro</h2>
+<select id="tipo">
+<option value="">Tipo de usuario</option>
+<option>Padre/Madre</option>
+<option>Estudiante</option>
+</select>
+<input type="text" id="nombre" placeholder="Nombre del estudiante">
+<input type="text" placeholder="Grado escolar">
+<input type="email" placeholder="Correo electrónico">
+<button class="btn" onclick="ingresar()">Ingresar a EduConecta</button>
+</section>
+
+<div class="dashboard" id="dashboard">
+<div class="panel" id="saludo"></div>
+
+<div class="panel">
+<h3>Plan del Día</h3>
+<p>• Matemática – 30 min<br>• Comunicación – 25 min<br>• Ciencia – 20 min</p>
+</div>
+
+<div class="panel">
+<h3>Tutor Asignado</h3>
+<p>👨‍🏫 Tutor Académico Virtual disponible</p>
+<button class="btn">Iniciar videollamada</button>
+</div>
+
+<div class="panel">
+<h3>Progreso Académico</h3>
+<p>Avance semanal</p>
+<div class="progress-bar"><div class="progress"></div></div>
+</div>
+
+<div class="panel">
+<h3>Bienestar Emocional</h3>
+<p>Ejercicio guiado de respiración (5 minutos).</p>
+<button class="btn">Iniciar sesión</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 EduConecta – Plataforma Educativa Digital</p>
+</footer>
+
+<script>
+function ingresar(){
+const nombre=document.getElementById('nombre').value;
+if(nombre===''){alert('Ingrese el nombre del estudiante');return;}
+
+document.getElementById('registro').style.display='none';
+document.getElementById('dashboard').style.display='block';
+
+document.getElementById('saludo').innerHTML=`<h3>Bienvenido/a ${nombre}</h3><p>Este es tu panel personalizado EduConecta.</p>`;
+
+window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
